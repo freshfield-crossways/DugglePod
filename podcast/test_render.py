@@ -1,6 +1,6 @@
 import asyncio
 import base64
-import os
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -36,12 +36,15 @@ class RenderTests(unittest.TestCase):
                 async def __aexit__(self,*args): pass
 
             def run(full=False):
-                return asyncio.run(render.render(turns,render.VOICES,root/"cache",root/"audio.mp3",full))
+                return asyncio.run(render.render(turns,render.VOICES,root/"cache",root/"audio.mp3",full,timing_path=root/"timing.json"))
             with patch.object(render,"PREVIEW_SECONDS",1), patch.object(render,"stdio_client",return_value=StubTransport()), patch.object(render,"ClientSession",return_value=StubSession()):
                 with self.assertRaisesRegex(RuntimeError,"Restore"):
                     run(True)
                 self.assertAlmostEqual(run(),1,delta=.06)
                 self.assertEqual(calls,["Turn 0","Turn 1"])
+                timing=json.loads((root/"timing.json").read_text())
+                self.assertEqual(timing["words"],4)
+                self.assertGreater(timing["milliseconds"],1000)
                 run()
                 self.assertEqual(len(calls),2)
                 self.assertGreater(run(True),1.8)

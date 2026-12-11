@@ -21,7 +21,7 @@ To offer a private pilot, pass a JSON file to `bash scripts/podcast-local.sh imp
 
 ## Recording
 
-The official ElevenLabs MCP server runs over stdio and produces individual MP3 takes with eleven_v3, a selected voice ID and explicit stability. Preview generation stops once the decoded takes cover two minutes or the script ends. The preview file contains at most 120 seconds of decoded audio. A take crossing the boundary is kept in full, so continuing requires no new request for its unheard tail. Every job uses an immutable script and cast after recording begins. To change either, create a revised draft.
+The official ElevenLabs MCP server runs over stdio and produces individual MP3 takes with eleven_v3, a selected voice ID and explicit stability. Preview generation stops once the decoded takes cover two minutes or the script ends. The preview file contains at most 120 seconds of decoded audio. A take crossing the boundary is kept in full, so continuing requires no new request for its unheard tail. The studio compares the requested length with the projected runtime using the measured pace of those takes. New scripts use a provisional range until a recording is available. Every job uses an immutable script and cast after recording begins. To change either, create a revised draft.
 
 The browser makes a separate authenticated request when the producer approves the full episode. The renderer reads the original preview checkpoint and reuses matching takes. It stops if a required preview take is missing. Keep the private cache on persistent storage. Browser playback and seeking serve private R2 audio without a provider request. Actual provider billing depends on the account and voices.
 
