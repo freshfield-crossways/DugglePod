@@ -3,7 +3,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libporta
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY render.py runner.py ./
+COPY --chmod=0644 render.py runner.py ./
 RUN useradd --create-home studio && install -d -m 0700 -o studio -g studio /data
 USER studio
 VOLUME /data

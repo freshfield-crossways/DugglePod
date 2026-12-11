@@ -1,6 +1,6 @@
 # DugglePod handoff
 
-Start with [studio operations](PODCAST_STUDIO.md). The local opening was generated through ElevenLabs MCP, played in Chromium and verified as 120 decoded seconds. The producer must approve full generation. Live GPT research and production deployment need their respective credentials.
+Implementation is in [DugglePod PR 1](https://github.com/freshfield-crossways/DugglePod/pull/1) on feature/podcast-studio-preview. Check its current CI before release. Start with [studio operations](PODCAST_STUDIO.md). The local opening was generated through ElevenLabs MCP, played in Chromium and verified as 120 decoded seconds. The producer must approve full generation. Live GPT research and production deployment need their respective credentials.
 
 ## Inherited starter reference
 
