@@ -65,7 +65,12 @@ async function openEpisode(id,scroll=true){
   $('script').value=current.script.map(t=>t.speaker+': '+t.text).join('\n');
   $('script').readOnly=!editable;
   const words=current.script.map(t=>t.text.replace(/\[[^\]]+\]/g,'')).join(' ').trim().split(/\s+/).filter(Boolean).length;
-  $('description').textContent=[current.brief?.topic,words?Math.max(1,Math.round(words/125))+' min estimated · '+words.toLocaleString()+' spoken words':null].filter(Boolean).join(' · ');
+  const minutesAt=wpm=>Math.max(1,Math.round(words/wpm));
+  const runtime=current.previewWpm
+    ? minutesAt(current.previewWpm)+' min estimated at the preview pace ('+current.previewWpm+' words/min)'
+    : minutesAt(160)+'–'+minutesAt(120)+' min estimated before recording';
+  const target=current.brief?.minutes?current.brief.minutes+' min requested':null;
+  $('description').textContent=[current.brief?.topic,target,words?runtime:null].filter(Boolean).join(' · ');
   $('edit-cast').hidden=!editable;
   $('edit-kit').value=current.voices.Kit;$('edit-alex').value=current.voices.Alex;
   $('cast-summary').textContent=['Kit','Alex'].map(name=>name+' · '+(voices.find(v=>v[0]===current.voices[name])?.[1].split(' · ')[0] || 'Selected voice')).join('  /  ');

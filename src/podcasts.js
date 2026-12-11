@@ -61,7 +61,11 @@ async function broker(request,env,path,body) {
   }else{
     const size=Number(request.headers.get('Content-Length'));
     assert(request.headers.get('Content-Type')==='audio/mpeg' && size>0 && size<=maxBytes[stage],400,'Invalid recording length');
-    await env.MEDIA.put('podcasts/'+row.id+'/'+stage+'.mp3',request.body,{httpMetadata:{contentType:'audio/mpeg'}});
+    const words=Number(request.headers.get('X-Take-Words'));
+    const milliseconds=Number(request.headers.get('X-Take-Milliseconds'));
+    const measured=Number.isSafeInteger(words) && words>0 && Number.isSafeInteger(milliseconds) && milliseconds>0;
+    const customMetadata=measured?{words:String(words),milliseconds:String(milliseconds)}:{};
+    await env.MEDIA.put('podcasts/'+row.id+'/'+stage+'.mp3',request.body,{httpMetadata:{contentType:'audio/mpeg'},customMetadata});
   }
   await env.DB.prepare('UPDATE podcasts SET status=?,title=?,script=?,sources=?,failure=NULL,claim=NULL,updated=? WHERE id=? AND claim=?').bind(phases[stage],title,script,sources,now(),row.id,claim).run();
   return json({saved:true});
@@ -105,6 +109,13 @@ export async function handlePodcasts(request,env,path,body){
   if(request.method==='GET' && !m[2]){
     const result=unpack(row);
     if(!mine) delete result.brief;
+    if(['preview_ready','queued_full','running_full','failed_full','complete'].includes(row.status)){
+      const preview=await env.MEDIA.head('podcasts/'+row.id+'/preview.mp3');
+      const timing=preview?.customMetadata;
+      if(Number(timing?.milliseconds)>0 && Number(timing?.words)>0){
+        result.previewWpm=Math.round(60000*Number(timing.words)/Number(timing.milliseconds));
+      }
+    }
     return json({...result,mine});
   }
   if(request.method==='GET' && m[2]?.startsWith('audio-')){

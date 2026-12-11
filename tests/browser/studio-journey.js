@@ -34,9 +34,10 @@ export async function checkStudio(page,member,origin){
   expect((await post(episode+'/preview',{confirm:true})).ok()).toBeTruthy();
   expect(await claim()).toBeNull();
   const bytes=Buffer.from('ID3-audio-storage-test');
-  const done=await page.request.post('/api/podcasts/runner/'+id+'/done',{data:bytes,headers:{...headers,'X-Job-Claim':job.claim,'Content-Type':'audio/mpeg'}});
+  const done=await page.request.post('/api/podcasts/runner/'+id+'/done',{data:bytes,headers:{...headers,'X-Job-Claim':job.claim,'X-Take-Words':'325','X-Take-Milliseconds':'125000','Content-Type':'audio/mpeg'}});
   expect(done.status()).toBe(200);
   await expect(page.locator('#full')).toBeVisible();
+  await expect(page.locator('#description')).toContainText('156 words/min');
   expect((await (await page.request.get(episode+'/audio-preview')).body())).toEqual(bytes);
   await page.locator('#share').click();
   await expect(page.locator('#share')).toHaveText('Make private');
