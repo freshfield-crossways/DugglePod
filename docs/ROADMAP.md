@@ -1,3 +1,9 @@
+# DugglePod milestones
+
+POD-001 — Private studio and preview-first audio. POD-002 — Live researched pilot. POD-003 — Hosted family access.
+
+## Inherited starter reference
+
 # Roadmap
 
 The detailed queue and state live in BACKLOG.md; this file groups outcomes and links to evidence.

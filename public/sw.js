@@ -1,5 +1,5 @@
-const CACHE='photo-shell-v1';
-const SHELL=['/','/index.html','/style.css','/app.js','/queue.js','/manifest.webmanifest','/icon.svg'];
+const CACHE='dugglepod-shell-v2';
+const SHELL=['/','/index.html','/photos.html','/photos','/studio.js','/studio.css','/style.css','/app.js','/queue.js','/manifest.webmanifest','/icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{

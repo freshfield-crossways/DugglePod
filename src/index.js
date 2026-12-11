@@ -1,3 +1,4 @@
+import {handlePodcasts} from './podcasts.js';
 import {assert,HttpError,sameOrigin} from './security.js';
 import {readBoundedUpload} from './bounded-upload.js';
 import {handleAuth} from './auth.js';
@@ -19,15 +20,16 @@ export default {
    else if(path.startsWith('/api/')){
     let body={};
     if(!['GET','HEAD'].includes(request.method)){
-     sameOrigin(request);
-     const binary=path==='/api/photos' || path.endsWith('/thumbnail');
+     const runner = path.startsWith('/api/podcasts/runner/');
+     if(!runner) sameOrigin(request);
+     const binary=path==='/api/photos' || path.endsWith('/thumbnail') || (runner && path.endsWith('/done') && request.headers.get('Content-Type')==='audio/mpeg');
      if(!binary){
       assert(request.headers.get('Content-Type')?.startsWith('application/json'),415,'JSON required');
-      try{body=JSON.parse(new TextDecoder().decode(await readBoundedUpload(request,8192)));}catch{throw new HttpError(400,'Invalid JSON or body too large');}
+      try{body=JSON.parse(new TextDecoder().decode(await readBoundedUpload(request,path.startsWith('/api/podcasts')?250000:8192)));}catch{throw new HttpError(400,'Invalid JSON or body too large');}
       assert(body && typeof body==='object' && !Array.isArray(body),400,'JSON object required');
      }
     }
-    response=await handleAuth(request,env,path,body,requestId);
+    response=path.startsWith('/api/podcasts')?await handlePodcasts(request,env,path,body):await handleAuth(request,env,path,body,requestId);
     if(!response && (path.startsWith('/api/ai/') || path.endsWith('/analysis')))response=await handleAI(request,env,path,body);
     if(!response && (path.startsWith('/api/photos') || path.startsWith('/api/account')))response=await handleMedia(request,env,path,body,requestId);
     if(!response)throw new HttpError(404,'Endpoint not found');
@@ -43,7 +45,7 @@ export default {
   headers.set('X-Content-Type-Options','nosniff');
   headers.set('Referrer-Policy','no-referrer');
   headers.set('X-Frame-Options','DENY');
-  headers.set('Permissions-Policy','camera=(self), microphone=(), geolocation=()');
+  headers.set('Permissions-Policy','camera=(self), microphone=(self), geolocation=()');
   headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
   if(path.startsWith('/api/'))headers.set('Cache-Control','private, no-store');
   return new Response(response.body,{status:response.status,headers});

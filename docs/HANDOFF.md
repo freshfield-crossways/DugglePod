@@ -1,3 +1,9 @@
+# DugglePod handoff
+
+Implementation is in [DugglePod PR 1](https://github.com/freshfield-crossways/DugglePod/pull/1) on feature/podcast-studio-preview. Check its current CI before release. Start with [studio operations](PODCAST_STUDIO.md). The local opening was generated through ElevenLabs MCP, played in Chromium and verified as 120 decoded seconds. The producer must approve full generation. Live GPT research and production deployment need their respective credentials.
+
+## Inherited starter reference
+
 # Current handoff
 
 Checkpoint: 2026-10-22 — GOV-001, durable project and conversation expectations plus capability/AI setup documentation. This checkpoint travels with its implementation PR; recheck current branch/main and that PR's checks before reporting it merged. Start the next conversation at NEXT_CHAT.md.

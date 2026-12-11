@@ -1,3 +1,9 @@
+# DugglePod
+
+A private family podcast studio with two presenters, GPT research, and a two-minute ElevenLabs audition before committing to a full recording. Start with the [studio setup and operations guide](docs/PODCAST_STUDIO.md). The inherited photo library and its account, recovery and Cloudflare provisioning instructions follow below.
+
+## Inherited starter reference
+
 # App-Starter
 
 A private, photo-centric PWA on Cloudflare Workers, D1 and R2. Each generated application gets isolated resources. Camera originals are preserved byte-for-byte; separate WebP previews support the gallery and optional AI analysis.

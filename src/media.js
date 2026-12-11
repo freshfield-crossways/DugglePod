@@ -63,6 +63,11 @@ export async function handleMedia(request,env,path,body,requestId) {
   assert(user.role!=='owner',409,'Owner account cannot be deleted; transfer ownership through a reviewed operator migration first');
   const account=await db.prepare('SELECT password FROM users WHERE id=?').bind(user.id).first();
   assert(await passwordMatches(body.password,account.password),403,'Current password required');
+  // Lock idle episodes before deleting audio so a renderer cannot claim them mid-deletion.
+  await db.prepare("UPDATE podcasts SET status='deleting',family=0 WHERE owner=? AND NOT EXISTS(SELECT 1 FROM podcasts WHERE owner=? AND status LIKE 'running_%')").bind(user.id,user.id).run();
+  const episodes=await db.prepare('SELECT id,status FROM podcasts WHERE owner=?').bind(user.id).all();
+  assert(episodes.results.every(p=>!p.status.startsWith('running_')),409,'Wait for active podcast jobs to finish before deleting the account');
+  for(const episode of episodes.results)await env.MEDIA.delete(['podcasts/'+episode.id+'/preview.mp3','podcasts/'+episode.id+'/full.mp3']);
   const photos=await db.prepare('SELECT storage_key,id FROM photos WHERE user_id=?').bind(user.id).all();
   await db.prepare("UPDATE photos SET state='deleting' WHERE user_id=?").bind(user.id).run();
   for(const photo of photos.results)await env.MEDIA.delete([photo.storage_key,`users/${user.id}/previews/${photo.id}`]);

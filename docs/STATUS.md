@@ -1,3 +1,9 @@
+# DugglePod status
+
+The studio runs locally with real two-voice preview audio. A signed-in Chromium session played and sought the private hosted preview. No full pilot recording was commissioned. Worker dry-run, Node, browser and renderer tests cover the local workflow. GPT provider responses in automated checks are fixtures.
+
+## Inherited starter reference
+
 # Verified delivery status
 
 Updated 2026-10-22. The template-generated demonstration application is deployed and its automated photo workflow passes. Physical-phone camera/PWA checks and optional-provider/operational rehearsals remain separate from that result.
