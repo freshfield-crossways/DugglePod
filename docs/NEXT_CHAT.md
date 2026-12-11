@@ -1,3 +1,9 @@
+# Resume DugglePod
+
+Read the current DugglePod entries in CURRENT_FOCUS, BACKLOG and HANDOFF. Recheck the active branch and CI. Use the existing checkout, verify the two-minute pilot, and continue live research and private hosting when credentials are available.
+
+## Inherited starter reference
+
 # Start a new conversation here
 
 This is the short restart point, not another historical log. Update it before moving chats or ending a substantial task. First resolve the current repository from origin: these files also travel into new template-generated applications.

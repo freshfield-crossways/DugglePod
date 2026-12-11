@@ -1,3 +1,9 @@
+# Current DugglePod focus
+
+POD-001 delivers the preview-first studio. Verify the pilot voices with the owner. POD-002 covers live, source-grounded GPT research; POD-003 covers private family deployment.
+
+## Inherited starter reference
+
 # Current focus
 
 Updated 2026-10-22. Determine the current repository and main HEAD before acting; generated applications must replace this context with their own.

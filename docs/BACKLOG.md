@@ -1,3 +1,11 @@
+# DugglePod backlog
+
+- POD-001 — Implement and locally exercise commissioning, replay, preview reuse and family access.
+- POD-002 — Bind OpenAI access, exercise web research with a real brief and verify its citations before final narration.
+- POD-003 — Provision isolated family hosting and a persistent renderer; verify first-owner access and private playback from a second account.
+
+## Inherited starter reference
+
 # Current and future work
 
 This is the single detailed work queue. Preserve entries across chats; add IDs rather than rewriting history. Priority orders candidate work, not permission to spend money or change production. CURRENT_FOCUS.md selects the active authorised item; ROADMAP.md groups milestones.

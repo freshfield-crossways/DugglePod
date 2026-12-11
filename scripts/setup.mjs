@@ -27,7 +27,7 @@ if(!bucket){
  saved.r2_buckets=[{binding:'MEDIA',bucket_name:bucketName}];await writeJSON('wrangler.generated.json',saved);
  await cf('/r2/buckets','POST',{name:bucketName});
 }
-const config={...saved,main:'src/index.js',compatibility_date:'2026-10-01',workers_dev:true,keep_vars:true,
+const config={...saved,build:{command:'node scripts/prepare-pdf.mjs'},main:'src/index.js',compatibility_date:'2026-10-01',workers_dev:true,keep_vars:true,
  assets:{directory:'public',binding:'ASSETS',run_worker_first:['/api/*']},observability:{enabled:true},
  vars:{APP_NAME:process.env.APP_NAME || slug,THEME_COLOR:'#245b49',AI_PROVIDER:'disabled',AI_MONTHLY_BUDGET_MICROS:'0',AI_CALL_RESERVE_MICROS:'100000',AI_MODEL:'gpt-4.1-mini'},
  r2_buckets:[{binding:'MEDIA',bucket_name:bucketName}]};

@@ -1,3 +1,4 @@
+import {checkStudio} from './studio-journey.js';
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {randomBytes,createHash} from 'node:crypto';
@@ -17,7 +18,7 @@ test('fresh app: owner, invitation, capture, original integrity, fresh login, of
  }
  expect(created.status()).toBe(201);
  expect((await post('/api/auth/bootstrap',{token:bootstrap,email:'other@example.test',password})).status()).toBe(409);
- await page.goto('/');
+ await page.goto('/photos.html');
  await page.locator('#login input[name=email]').fill(owner);await page.locator('#login input[name=password]').fill(password);await page.locator('#login button').click();
  await expect(page.locator('#library')).toBeVisible();
  const adminContext=page.request;
@@ -40,6 +41,11 @@ test('fresh app: owner, invitation, capture, original integrity, fresh login, of
  expect((await post('/api/auth/login',{email:member,password},other.request)).status()).toBe(200);
  expect((await other.request.get(`/api/photos/${photo.id}/original`)).status()).toBe(404);
  expect((await post('/api/admin/invitations',{email:'forbidden@example.test'},other.request)).status()).toBe(403);
+ if(!process.env.APP_URL) await test.step('Private studio, preview approval, duplicate submissions and family playback',async()=>{
+   const studio=await page.context().newPage();
+   await checkStudio(studio,other.request,origin);
+   await studio.close();
+ });
  expect((await post(`/api/photos/${photo.id}/analysis`,{consent:true},adminContext)).status()).toBe(503); // AI fail-closed by default.
  await page.locator('#logout').click();await expect(page.locator('#auth')).toBeVisible();
  expect((await adminContext.get(`/api/photos/${photo.id}/original`)).status()).toBe(401);

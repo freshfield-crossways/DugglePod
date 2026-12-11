@@ -1,3 +1,9 @@
+# DugglePod infrastructure
+
+Local Wrangler serves the family studio on port 8788. D1 owns jobs and access, private R2 holds media and a separate Python renderer runs the official ElevenLabs MCP server. ELEVENLABS_API_KEY worked on the development runner. OPENAI_API_KEY is needed for live script research. Production resource IDs and deployment remain unverified. See [operations](PODCAST_STUDIO.md).
+
+## Inherited starter reference
+
 # Infrastructure register
 
 > **Current checkpoint:** Cloudflare access and demo network access work; the GitHub template and generated demo are verified. The demo AI provider remains disabled/zero-budget, with no provider-key or Workers AI binding. STATUS.md is the current verification register and AI_SETUP.md covers optional-provider delivery. Dated onboarding failures below are historical; do not request the already-working Cloudflare credentials or network changes again.

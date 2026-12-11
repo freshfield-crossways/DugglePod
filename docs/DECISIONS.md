@@ -1,3 +1,9 @@
+# DugglePod recording decisions
+
+Keep previews and full recordings separate. Cache privately by text, voice, model and settings, require an explicit full-generation action, and preserve the approved takes on a persistent renderer disk. Keep live episode material and audio outside the source repository.
+
+## Inherited starter reference
+
 # Decisions and reasons
 
 Record accepted, proposed and superseded decisions with date, rationale and consequences. Do not turn a proposal or a recovered chat recollection into an accepted implementation claim.

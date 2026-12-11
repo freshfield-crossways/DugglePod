@@ -1,3 +1,9 @@
+# DugglePod project brief
+
+Build an invitation-only family podcast studio. Accept a simple spoken or typed topic and optional detailed direction. Support researched scripts, two configurable presenters, source review, a two-minute audition, explicit full generation and private hosting.
+
+## Inherited starter reference
+
 # Project brief
 
 ## Current purpose

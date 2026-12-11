@@ -5,7 +5,7 @@ import {randomBytes} from 'node:crypto';
 const state='.wrangler/test-state';
 await rm(state,{recursive:true,force:true});
 await mkdir('.wrangler',{recursive:true});
-await writeFile('.wrangler/test.vars',`BOOTSTRAP_TOKEN="${randomBytes(32).toString('hex')}"\n`);
+await writeFile('.wrangler/test.vars',`BOOTSTRAP_TOKEN="${randomBytes(32).toString('hex')}"\nPODCAST_RUNNER_TOKEN="${randomBytes(32).toString('hex')}"\n`);
 const args=['--no-install','wrangler'];
 const migration=spawnSync('npx',[...args,'d1','migrations','apply','DB','--local','--persist-to',state],{stdio:'inherit'});
 if(migration.status!==0)process.exit(migration.status||1);

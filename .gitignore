@@ -8,3 +8,6 @@ wrangler.generated.json
 backups/
 playwright-report/
 test-results/
+
+__pycache__/
+public/pdfjs/
