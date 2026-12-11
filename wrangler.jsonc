@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "photo-starter-local",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "assets": {"directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*"]},
+  "observability": {"enabled": true},
+  "vars": {"APP_NAME": "Photo Library", "THEME_COLOR": "#245b49", "AI_PROVIDER": "disabled", "AI_MONTHLY_BUDGET_MICROS": "0", "AI_CALL_RESERVE_MICROS": "100000", "AI_MODEL": "gpt-4.1-mini"},
+  "d1_databases": [{"binding": "DB", "database_name": "photo-starter-local", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations"}],
+  "r2_buckets": [{"binding": "MEDIA", "bucket_name": "photo-starter-local-media"}]
+}

@@ -1,0 +1,70 @@
+name: Provision and deploy isolated application
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Unique application slug, never an existing production app name
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: isolated-deploy-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      APP_SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Restore reviewed infrastructure identity if present
+        run: |
+          if [ -f infrastructure/app.json ]; then cp infrastructure/app.json wrangler.generated.json; fi
+      - run: npm run setup -- "$APP_SLUG"
+      - name: Preserve non-secret resource identity even if later deployment fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: infrastructure-identity
+          path: wrangler.generated.json
+          if-no-files-found: ignore
+      - run: npm run deploy -- "$APP_SLUG"
+      - name: Initialise owner when first-run secrets are supplied
+        env:
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+          OWNER_PASSWORD: ${{ secrets.OWNER_PASSWORD }}
+        run: |
+          if [ -n "$OWNER_EMAIL" ] && [ -n "$OWNER_PASSWORD" ]; then
+            node scripts/initialise.mjs "$APP_SLUG"
+          else
+            echo 'Deployment complete; first owner still requires secure initialisation.'
+          fi
+      - name: Open infrastructure record PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p infrastructure
+          cp wrangler.generated.json infrastructure/app.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B automation/infrastructure-record
+          git add infrastructure/app.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record isolated application resource identity'
+            git push origin HEAD
+            gh pr create --base main --head automation/infrastructure-record --title 'Record isolated application infrastructure' --body 'Non-secret Worker, D1 and private R2 identities created by setup. Review and merge before the next deployment.'
+          fi
